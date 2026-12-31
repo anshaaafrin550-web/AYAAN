@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100d25">
+<title>For Ayan babyy — a little universe</title>
+<style>
+:root{--night:#100d25;--plum:#241638;--pink:#f6b8d0;--rose:#e98eaf;--cream:#fff4ed;--muted:#c8b9d6;--gold:#f7dca2}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,#392044 0%,#19132e 42%,#0c0b1d 100%);color:var(--cream);font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
+button{font:inherit;cursor:pointer}
+#stars{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.star{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff4d6;opacity:.5;animation:twinkle 3s infinite ease-in-out}
+@keyframes twinkle{0%,100%{opacity:.2;transform:scale(.7)}50%{opacity:1;transform:scale(1.5)}}
+main{position:relative;z-index:1}
+section{min-height:88vh;padding:90px 22px;display:flex;align-items:center;justify-content:center;text-align:center}
+.wrap{width:min(760px,100%);margin:auto}
+.eyebrow{font:11px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:var(--gold)}
+h1,h2,h3,p{font-weight:400}
+h1{font-size:clamp(48px,10vw,88px);line-height:1.02;margin:22px 0;color:#ffe6ed;text-shadow:0 0 35px #ef9cbd55}
+h2{font-size:clamp(34px,7vw,55px);color:#ffe1eb;margin:14px 0 22px}
+p{font-size:clamp(17px,3vw,20px);line-height:1.8;color:#e5d9e8}
+.sub{font-style:italic;color:var(--muted);font-size:17px}
+.btn{border:1px solid #f2bfd0a8;background:#f4c3d51a;color:#fff0f5;border-radius:40px;padding:14px 24px;margin:12px 5px;transition:.25s;backdrop-filter:blur(8px)}
+.btn:hover{background:#f3b9d033;transform:translateY(-2px);box-shadow:0 0 25px #e98eaf30}
+.glow{color:var(--pink);text-shadow:0 0 20px #f6b8d088}
+.scroll{margin-top:45px;font:11px Arial,sans-serif;letter-spacing:2px;color:#bbaac8}
+.card{border:1px solid #e8b6d044;background:linear-gradient(145deg,#ffffff0c,#ffffff04);border-radius:24px;padding:30px;box-shadow:0 18px 60px #0003;backdrop-filter:blur(8px)}
+.envelope-area{margin:38px auto 20px;max-width:330px}
+.envelope{position:relative;width:100%;height:190px;border:0;background:linear-gradient(145deg,#d88ca9,#9e587f);border-radius:8px;box-shadow:0 18px 50px #0005;overflow:hidden;transition:.5s}
+.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,transparent 49%,#f5c5d8 50%,transparent 51%),linear-gradient(35deg,transparent 49%,#eab0c7 50%,transparent 51%);opacity:.9}
+.envelope:after{content:"";position:absolute;top:0;left:0;right:0;margin:auto;border-left:165px solid transparent;border-right:165px solid transparent;border-top:115px solid #f0b9ce;transform-origin:top;transition:.5s;z-index:2}
+.seal{position:absolute;z-index:3;left:calc(50% - 19px);top:76px;width:38px;height:38px;border-radius:50%;background:#8c4268;color:#ffe9f0;display:grid;place-items:center;font-size:19px}
+.envelope.open:after{transform:rotateX(180deg);opacity:.35}
+.letter{display:none;margin:20px auto 0;max-width:500px;animation:rise .7s ease}
+.letter.show{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.date{font-size:clamp(40px,9vw,70px);color:var(--gold);letter-spacing:2px;margin:18px 0}
+.orbit{font-size:44px;margin:20px}
+.memory-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:30px}
+.memory{min-height:145px;padding:22px 16px;border:1px solid #efbfd044;border-radius:18px;background:#ffffff0a;color:#ffe8f0;transition:.25s}
+.memory:hover{transform:translateY(-4px);background:#f3b9d01b}
+.memory .symbol{font-size:28px;display:block;margin-bottom:12px}
+.memory small{display:block;color:#cdbbd2;font:12px Arial,sans-serif;letter-spacing:1px;margin-top:8px}
+.reveal{display:none;margin:18px auto 0;color:#f9dce7;line-height:1.7;font-size:17px}
+.reveal.show{display:block;animation:rise .4s}
+.question-options{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:25px 0}
+.answer{min-width:110px}
+#answer{min-height:55px;color:var(--gold);font-size:20px;font-style:italic}
+.final-letter{max-width:620px;margin:30px auto;padding:32px;border:1px solid #f2c4d055;border-radius:22px;background:#fff8f009;text-align:left}
+.final-letter p{font-size:18px}
+.signature{text-align:right;color:var(--pink);font-style:italic;font-size:24px;margin-top:28px}
+footer{position:relative;z-index:1;text-align:center;padding:30px 15px 55px;color:#a99ab8;font:11px Arial,sans-serif;letter-spacing:2px}
+.heart{display:inline-block;color:#f3a9c5;animation:beat 1.4s infinite}
+@keyframes beat{50%{transform:scale(1.25)}}
+@media(max-width:520px){section{min-height:80vh;padding:75px 18px}.memory-grid{grid-template-columns:1fr 1fr}.memory{padding:18px 10px;min-height:130px}.card{padding:22px}.envelope{height:160px}.envelope:after{border-left-width:145px;border-right-width:145px;border-top-width:100px}}
+</style>
+</head>
+<body>
+<div id="stars"></div>
+<button id="music-toggle" class="btn" style="position:fixed;z-index:10;right:14px;top:14px;margin:0;padding:10px 15px;font:12px Arial,sans-serif" onclick="toggleMusic()" aria-label="Turn music on or off">♫ Play music</button>
+<main>
+<section id="home">
+ <div class="wrap">
+  <div class="eyebrow">a tiny universe made just for you</div>
+  <h1>For <span class="glow">Ayan babyy</span></h1>
+  <p class="sub">Some people arrive like a quiet little miracle.</p>
+  <p>And sometimes, one simple <span class="glow">“hi”</span> becomes the beginning of a feeling you never saw coming.</p>
+  <button class="btn" onclick="startMusic();document.querySelector('#letter-section').scrollIntoView({behavior:'smooth'})">Come a little closer ✨</button>
+  <div class="scroll">SCROLL GENTLY · THERE ARE LITTLE THINGS TO FIND ↓</div>
+ </div>
+</section>
+<section id="letter-section">
+ <div class="wrap">
+  <div class="eyebrow">a message, tucked away for you</div>
+  <h2>You've got <span class="glow">mail</span> 💌</h2>
+  <p class="sub">Tap the envelope. I left something inside.</p>
+  <div class="envelope-area"><button class="envelope" id="envelope" aria-label="Open the love letter" onclick="openLetter()"><span class="seal">♥</span></button></div>
+  <div class="letter card" id="first-letter">
+   <p>Hi, Ayan babyy.</p>
+   <p>Funny how it all began with just two letters worth of a hello. I didn't know then that I'd feel this connected to someone so quickly — almost as if my heart already knew you.</p>
+   <p>Bas, you came unexpectedly… and somehow, talking to you started feeling familiar, warm, and special. ❤️</p>
+  </div>
+ </div>
+</section>
+<section id="date">
+ <div class="wrap">
+  <div class="eyebrow">the day our little story began</div>
+  <div class="orbit">✧ ☾ ✧</div>
+  <div class="date">24·11·2026</div>
+  <h2>One hello. A whole new feeling.</h2>
+  <p>I never imagined that this year would bring someone who could feel so familiar, so soon. I thought it was just another ordinary day… but it quietly became a date I'll remember.</p>
+  <p class="sub">Some dates become memories. This one became a beginning.</p>
+ </div>
+</section>
+<section id="discover">
+ <div class="wrap">
+  <div class="eyebrow">little things, just for you</div>
+  <h2>Tap to <span class="glow">discover</span> ♡</h2>
+  <p class="sub">Four tiny notes. Open whichever one your heart picks.</p>
+  <div class="memory-grid">
+   <button class="memory" onclick="toggleNote('n1')"><span class="symbol">🌙</span>The first hello<small>there's a reason I remember</small><div class="reveal" id="n1">It was only a “hi”, but something about it felt easy. Like we'd skipped the awkward part and gone straight to familiar. ✨</div></button>
+   <button class="memory" onclick="toggleNote('n2')"><span class="symbol">🪐</span>The connection<small>something I can't explain</small><div class="reveal" id="n2">I can't put it into perfect words. I just know that talking to you felt natural, like a conversation my heart had been waiting for.</div></button>
+   <button class="memory" onclick="toggleNote('n3')"><span class="symbol">💗</span>Every day<small>a little more, somehow</small><div class="reveal" id="n3">The sweetest part? The feeling keeps growing. Somehow, every day gives me one more reason to smile because of you.</div></button>
+   <button class="memory" onclick="toggleNote('n4')"><span class="symbol">✨</span>A tiny wish<small>for whatever comes next</small><div class="reveal" id="n4">I hope we keep choosing kindness, honesty, patience and all the little moments that make something real and beautiful.</div></button>
+  </div>
+ </div>
+</section>
+<section id="question">
+ <div class="wrap">
+  <div class="eyebrow">one very important question</div>
+  <h2>Guess which day I'd relive?</h2>
+  <p>Out of all the days in 2026… which one do you think I'd pick?</p>
+  <div class="question-options">
+   <button class="btn answer" onclick="answer('a')">A random Tuesday</button>
+   <button class="btn answer" onclick="answer('b')">24 November</button>
+   <button class="btn answer" onclick="answer('c')">Today</button>
+  </div>
+  <div id="answer"></div>
+ </div>
+</section>
+<section id="last">
+ <div class="wrap">
+  <div class="eyebrow">before this year turns into a memory</div>
+  <h2>A little piece of my heart</h2>
+  <div class="final-letter">
+   <p>Dear Ayan babyy,</p>
+   <p>I never planned for you to become such a special part of my year. You arrived so unexpectedly, with a simple “hi”, and I can't explain how something so small turned into something that means so much.</p>
+   <p>From that first feeling of connection to the way my smile finds its way back whenever I think of you, this little story has become sweeter with every passing day.</p>
+   <p>I don't know every page the future holds, and maybe that's okay. I just hope whatever comes next is filled with sincerity, respect, laughter, understanding, and a thousand little reasons to be grateful we crossed paths.</p>
+   <p>Thank you for making the end of my 2026 feel a little more magical. If I could keep one unexpected beginning from this year, it would be ours.</p>
+   <p class="signature">With a smile, always…<br>Anshu ♡</p>
+  </div>
+  <p class="sub">And just like that… my favourite plot twist of 2026 was you.</p>
+  <button class="btn" onclick="sprinkle()">Send a little stardust ✨</button>
+  <div id="stardust" class="sub" aria-live="polite"></div>
+ </div>
+</section>
+</main>
+<footer>MADE WITH A LITTLE LOVE, A LOT OF FEELING <span class="heart">♥</span> · ANSHU, 2026</footer>
+<script>
+const starField=document.getElementById('stars');
+for(let i=0;i<95;i++){const s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=(Math.random()*4)+'s';s.style.animationDuration=(2+Math.random()*4)+'s';starField.appendChild(s)}
+function openLetter(){document.getElementById('envelope').classList.add('open');document.getElementById('first-letter').classList.add('show')}
+function toggleNote(id){document.getElementById(id).classList.toggle('show')}
+function answer(choice){const el=document.getElementById('answer');el.textContent=choice==='b'?'You got it. 24 November — the day my unexpected favourite story began. ❤️':'Cute guess… but my heart already picked 24 November. The day you said hi. ♡'}
+// Original, gentle music made from soft synthesized notes (no external audio file).
+let audioCtx=null, musicTimer=null, musicOn=false, noteIndex=0;
+const melody=[659.25,587.33,523.25,587.33,659.25,783.99,698.46,659.25,587.33,523.25,493.88,523.25,587.33,659.25,587.33,523.25];
+const chords=[[261.63,329.63,392.00],[220.00,261.63,329.63],[174.61,220.00,261.63],[196.00,246.94,293.66]];
+function playTone(freq,when,duration,volume,type='sine'){
+ const osc=audioCtx.createOscillator(), gain=audioCtx.createGain();
+ osc.type=type;osc.frequency.setValueAtTime(freq,when);
+ gain.gain.setValueAtTime(0.0001,when);gain.gain.exponentialRampToValueAtTime(volume,when+0.035);gain.gain.exponentialRampToValueAtTime(0.0001,when+duration);
+ osc.connect(gain);gain.connect(audioCtx.destination);osc.start(when);osc.stop(when+duration+0.04);
+}
+function musicStep(){
+ if(!musicOn||!audioCtx)return;
+ const now=audioCtx.currentTime, n=noteIndex%melody.length;
+ playTone(melody[n],now,1.15,0.055,'sine');
+ if(n%4===0){const chord=chords[Math.floor(noteIndex/4)%chords.length];chord.forEach((f,i)=>playTone(f,now+0.02,1.75,0.018,'triangle'));}
+ if(n%2===1)playTone(melody[n]*2,now+0.12,0.55,0.012,'sine');
+ noteIndex++;musicTimer=setTimeout(musicStep,620);
+}
+function startMusic(){
+ if(musicOn)return;
+ const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;
+ audioCtx=audioCtx||new Ctx();audioCtx.resume();musicOn=true;document.getElementById('music-toggle').textContent='♫ Music on';musicStep();
+}
+function stopMusic(){musicOn=false;clearTimeout(musicTimer);document.getElementById('music-toggle').textContent='♫ Play music';}
+function toggleMusic(){if(musicOn)stopMusic();else startMusic();}
+function sprinkle(){const el=document.getElementById('stardust');el.textContent='A little wish is floating your way: may we keep finding reasons to smile. ✨💗';for(let i=0;i<18;i++){const s=document.createElement('i');s.textContent=['✦','♡','✧'][i%3];s.style.position='fixed';s.style.left=Math.random()*100+'vw';s.style.top=Math.random()*80+'vh';s.style.color='#f6b8d0';s.style.fontSize=(12+Math.random()*20)+'px';s.style.zIndex=5;s.style.pointerEvents='none';document.body.appendChild(s);setTimeout(()=>s.remove(),1800)}}
+</script>
+</body>
+</html>
